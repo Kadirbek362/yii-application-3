@@ -35,12 +35,13 @@ AppAsset::register($this);
         ],
     ]);
     $menuItems = [
-        ['label' => 'Home', 'url' => ['/site/index']],
-        ['label' => 'About', 'url' => ['/site/about']],
-        ['label' => 'Contact', 'url' => ['/site/contact']],
+        ['label' => 'Басты бет', 'url' => ['/site/index']],
+        ['label' => 'Туралы', 'url' => ['/site/about']],
+        ['label' => 'Байланыс', 'url' => ['/site/contact']],
+        ['label' => 'Ролдеьдер', 'url' => ['/role/index'], 'visible' => !Yii::$app->user->isGuest],
     ];
     if (Yii::$app->user->isGuest) {
-        $menuItems[] = ['label' => 'Signup', 'url' => ['/site/signup']];
+        $menuItems[] = ['label' => 'Тіркелу', 'url' => ['/site/signup']];
     }
 
     echo Nav::widget([
